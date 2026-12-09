@@ -1,0 +1,21 @@
+
+from collections import Counter
+
+with open("input.txt", "r", encoding="utf-8") as archivo:
+    numeros = [int(linea.strip()) for linea in archivo]
+
+frecuencias = Counter(numeros)
+
+mas_repetidos = frecuencias.most_common(3)
+
+resultado = 1
+
+for numero, cantidad in mas_repetidos:
+    resultado *= numero
+
+print("Los tres números más repetidos son:")
+
+for numero, cantidad in mas_repetidos:
+    print(f"{numero}: {cantidad} veces")
+
+print("Resultado:", resultado)

@@ -1,0 +1,21 @@
+
+with open("input.txt", "r", encoding="utf-8") as archivo:
+    programa = archivo.read().strip()
+
+colores = "roygbv"
+
+posicion = 0
+distancia_total = 0
+
+for color in programa:
+    destino = colores.index(color)
+
+    distancia = (destino - posicion) % 6
+
+    if distancia == 0:
+        distancia = 6
+
+    distancia_total += distancia
+    posicion = destino
+
+print("Distancia total:", distancia_total)
